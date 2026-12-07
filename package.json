@@ -1,0 +1,8 @@
+{
+  "name": "perceptron-expense-pipeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "migrate": "node scripts/migrate.mjs", "summarize": "node scripts/summarize.mjs" },
+  "dependencies": { "postgres": "^3.4.7" }
+}

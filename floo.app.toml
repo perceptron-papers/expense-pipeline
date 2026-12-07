@@ -1,0 +1,25 @@
+[app]
+name = "perceptron-expense-pipeline"
+
+[[routes]]
+path = "/"
+access = "public"
+service = "web"
+
+[services.web]
+type = "web"
+path = "."
+port = 3000
+dev_command = "npm start"
+migrate_command = "node scripts/migrate.mjs"
+min_instances = 0
+
+[managed.default]
+type = "postgres"
+
+# Nightly expense summary: totals approved expenses by category into expense_summary.
+[cron.expense-summary]
+schedule = "30 5 * * *"
+command = "node scripts/summarize.mjs"
+service = "web"
+timeout = 300
